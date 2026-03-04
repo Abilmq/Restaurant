@@ -14,15 +14,6 @@ const containerVariants: Variants = {
     }
 };
 
-const cardVariants: Variants = {
-    hidden: { opacity: 0, y: 50 },
-    visible: {
-        opacity: 1,
-        y: 0,
-        transition: { duration: 0.6, ease: "easeOut" }
-    }
-};
-
 type MenuItem = {
     id: number;
     name: string;
@@ -149,7 +140,7 @@ export default function Menu() {
 
         window.addEventListener('keydown', handleKeyDown);
         return () => window.removeEventListener('keydown', handleKeyDown);
-    }, [selectedItemIndex, showAllMenu]);
+    }, [selectedItemIndex, showAllMenu, prevItem, nextItem, closeModal]);
 
     const selectedItem = selectedItemIndex !== null ? displayedMenu[selectedItemIndex] : null;
 
